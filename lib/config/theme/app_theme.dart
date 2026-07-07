@@ -2,6 +2,6 @@ import 'package:flutter/material.dart';
 
 class AppTheme {
   ThemeData getTheme() => ThemeData(
-    colorSchemeSeed: Color(0xFF0E58F8)
+    colorSchemeSeed: const Color(0xFF0E58F8)
   );
 }
