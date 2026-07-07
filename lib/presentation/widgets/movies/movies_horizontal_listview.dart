@@ -94,7 +94,7 @@ class _Slide extends StatelessWidget {
                     );
                   }
                   return GestureDetector(
-                    onTap: () => context.push('/movie/${movies.id}'),
+                    onTap: () => context.push('/home/0/movie/${movies.id}'),
                     child: FadeIn(child: child),
                   );
                 },
