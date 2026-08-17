@@ -126,15 +126,16 @@ class _MovieItem extends StatelessWidget {
               width: size.width * 0.2,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(10),
-                child: Image.network(
-                  movie.posterPath,
+                child: FadeInImage(
+                  height: 130,
+                  placeholder: const AssetImage('assets/loaders/bottle_loader.gif'),
+                  image: NetworkImage(movie.posterPath),
                   fit: BoxFit.cover,
-                  loadingBuilder: (context, child, loadingProgress) =>
-                      FadeIn(child: child),
-                ),
+                )
               ),
             ),
             const SizedBox(width: 10),
+            
             //Decripcion
             SizedBox(
               width: size.width * 0.7,

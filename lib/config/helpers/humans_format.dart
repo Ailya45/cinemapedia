@@ -10,4 +10,9 @@ class HumansFormat {
 
     return formatterNumber;
   }
+
+  static String shortDate(DateTime date) {
+    final formatterDate = DateFormat.yMMMd('es');
+    return formatterDate.format(date);
+  }
 }

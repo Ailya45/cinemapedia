@@ -1,8 +1,9 @@
 import 'package:animate_do/animate_do.dart';
-import 'package:cinemapedia/config/helpers/humans_format.dart';
 import 'package:cinemapedia/domain/entities/movie.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
+import '../widgets.dart';
 
 class MoviesHorizontalListview extends StatefulWidget {
   final List<Movie> movies;
@@ -80,24 +81,14 @@ class _Slide extends StatelessWidget {
             width: 150,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(20),
-              child: Image.network(
-                fit: BoxFit.cover,
-                movies.posterPath,
-                width: 150,
-                loadingBuilder: (context, child, loadingProgress) {
-                  if (loadingProgress != null) {
-                    return const Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: Center(
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
-                    );
-                  }
-                  return GestureDetector(
-                    onTap: () => context.push('/home/0/movie/${movies.id}'),
-                    child: FadeIn(child: child),
-                  );
-                },
+              child: GestureDetector(
+                onTap: () => context.push('/home/0/movie/${movies.id}'),
+                child: FadeInImage(
+                  image: NetworkImage(movies.posterPath),
+                  placeholder: const AssetImage('assets/loaders/bottle_loader.gif'),
+                  height: 220,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
           ),
@@ -107,33 +98,13 @@ class _Slide extends StatelessWidget {
             width: 150,
             child: Text(movies.title, maxLines: 2, style: textStyle.titleSmall),
           ),
-          SizedBox(
-            width: 140,
-            child: Row(
-              children: [
-                Icon(Icons.star_half_outlined, color: Colors.yellow.shade800),
-                const SizedBox(width: 3),
-                Text(
-                  '${movies.voteAverage}',
-                  style: textStyle.bodySmall?.copyWith(
-                    color: Colors.yellow.shade800,
-                  ),
-                ),
-                // const SizedBox(width: 10),
-                const Spacer(),
-                Text(
-                  HumansFormat.number(movies.voteCount.toDouble()),
-                  style: textStyle.bodySmall,
-                ),
-                // Text('${movies.popularity}', style: textStyle.bodySmall),
-              ],
-            ),
-          ),
+          MovieRating(voteAverage: movies.voteAverage),
         ],
       ),
     );
   }
 }
+
 
 class _Title extends StatelessWidget {
   final String? title;

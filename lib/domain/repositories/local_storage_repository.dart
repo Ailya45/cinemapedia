@@ -1,0 +1,9 @@
+import 'package:cinemapedia/domain/entities/movie.dart';
+
+abstract class LocalStorageRepository {
+  Future<void> toggleFavoriteMovie(Movie movie);
+
+  Future<bool> isMovieFavorite(int movieId);
+
+  Future<List<Movie>> loadFavoriteMovies({int limite = 10, int offset = 0});
+}

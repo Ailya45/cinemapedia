@@ -9,10 +9,10 @@ final actorsByMovieProvider =
       return ActorsByMovieNotifier(getActors: actorsRepository.getActorsByMovie);
     });
 
-typedef GetMovieCallback = Future<List<Actors>> Function(String movieId);
+typedef GetActorsMovieCallback = Future<List<Actors>> Function(String movieId);
 
 class ActorsByMovieNotifier extends StateNotifier<Map<String, List<Actors>>> {
-  final GetMovieCallback getActors;
+  final GetActorsMovieCallback getActors;
   ActorsByMovieNotifier({required this.getActors}) : super({});
 
   Future<void> loadActors(String movieId) async {
