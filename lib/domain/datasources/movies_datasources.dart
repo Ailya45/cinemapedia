@@ -1,4 +1,5 @@
 import 'package:cinemapedia/domain/entities/movie.dart';
+import 'package:cinemapedia/domain/entities/video.dart';
 
 abstract class MoviesDatasources {
   Future<List<Movie>> getNowPlaying({int page = 1});
@@ -7,4 +8,6 @@ abstract class MoviesDatasources {
   Future<List<Movie>> getTopRated({int page = 1});
   Future<List<Movie>> searchMovie(String query);
   Future<Movie> getMovieById(String id);
+  Future<List<Movie>> getSimilarMovies(int movieId);
+  Future<List<Video>> getYoutubeVideosById(int movieId);
 }

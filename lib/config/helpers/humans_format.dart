@@ -1,13 +1,16 @@
 import 'package:intl/intl.dart';
 
 class HumansFormat {
-  static String number(double number, [int decimalDigits = 0]) {
-    final formatterNumber = NumberFormat.compactCurrency(
-      decimalDigits: decimalDigits,
+  static String number(double number, [int decimals = 0]) {
+    return NumberFormat.compactCurrency(
+      decimalDigits: decimals,
       symbol: '',
-      locale: 'en_US',
+      locale: 'en',
     ).format(number);
+  }
 
-    return formatterNumber;
+  static String shortDate(DateTime date) {
+    final format = DateFormat.yMMMEd('es');
+    return format.format(date);
   }
 }
