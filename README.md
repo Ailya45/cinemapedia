@@ -29,3 +29,9 @@ Para cambiar el splash screen
 ```
 dart run flutter_native_splash:create
 ```
+
+Android AAB
+
+```
+flutter build appbundle
+```

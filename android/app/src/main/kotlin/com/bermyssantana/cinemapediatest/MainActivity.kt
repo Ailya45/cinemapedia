@@ -1,4 +1,4 @@
-package com.bermyssantana.cinemapedia
+package com.bermyssantana.cinemapediatest
 
 import io.flutter.embedding.android.FlutterActivity
 
